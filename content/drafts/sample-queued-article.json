@@ -1,16 +1,16 @@
 {
   "status": "PENDING_SPENCER_APPROVAL",
-  "slug": "nape-2027-permian-haynesville-title-diligence-preview",
-  "rubric": "Events & A&D Outlook",
-  "title": "NAPE Summit 2027 Preview: How Permian & Haynesville A&D Teams Are Compressing Pre-Bid Title Windows",
-  "subtitle": "Draft queued for editorial review prior to February 3–5, 2027 Houston NAPE Summit.",
-  "publishedDate": "2026-11-25",
-  "readMinutes": 6,
+  "slug": "q1-2027-texas-89th-interim-mineral-water-docket-watch",
+  "rubric": "Legislative & RRC Watch · Q1 2027",
+  "title": "Q1 2027 Texas Regulatory Watch: Final SB 1150 Chapter 3 Adoption & Produced-Water Reuse Permitting",
+  "subtitle": "Queued editorial outline tracking final RRC adoption of 16 TAC §§ 3.15 and 3.58 amendments and Q1 2027 produced-water reuse dockets.",
+  "publishedDate": "2026-12-07",
+  "readMinutes": 7,
   "ownProductMention": true,
   "sources": [
     {
-      "label": "NAPE Summit Houston Official Portal",
-      "url": "https://napeexpo.com/summit"
+      "label": "Railroad Commission of Texas — SB 1150 Rulemaking Notice",
+      "url": "https://www.rrc.texas.gov/news/rrc-to-host-public-hearing-on-proposed-sb-1150-rule-amendments/"
     }
   ]
 }

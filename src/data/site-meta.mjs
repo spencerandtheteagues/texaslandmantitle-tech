@@ -9,7 +9,8 @@ export const SITE = Object.freeze({
   subtitle:
     'Primary-source benchmarks, unit economics, learning-curve indices, Texas mineral case law, and RRC regulatory intelligence for working landmen, title examiners, brokerages, and E&P land departments.',
   editionDate: '2026-11-17',
-  editionLabel: 'Q4 2026 – Q1 2027 Benchmark (Rankings Locked Through Feb 17, 2027) · News Updated Weekly Sundays 12:00 AM CST',
+  newsUpdatedDate: '2026-11-30',
+  editionLabel: 'Q4 2026 – Q1 2027 Benchmark (Rankings Locked Through Feb 17, 2027) · News Edition Nov 30, 2026',
   indexNowKey: '9b4e7c2d8f1a4630b5c81e9a72d4f603',
   rankingCycle: {
     lockedAt: '2026-11-17',
@@ -21,7 +22,7 @@ export const SITE = Object.freeze({
     { value: '24', label: 'Tools & Platforms Benchmarked' },
     { value: '254', label: 'Texas Counties Indexed in Cost Study' },
     { value: '100.2M+', label: 'Digitized RRC Records Tracked' },
-    { value: '62', label: 'Cited Primary Sources & Filings' },
+    { value: '85+', label: 'Cited Primary Sources & Filings' },
   ],
   // Understated, matter-of-fact institutional disclosure satisfying FTC 16 CFR Part 465 & Part 255
   // without naming The Harness Lab (per approved 2026-11-17 publisher standard).

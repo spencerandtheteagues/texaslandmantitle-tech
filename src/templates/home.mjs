@@ -2,6 +2,7 @@ import { SITE } from '../data/site-meta.mjs';
 import { TIER1_TOOLS } from '../data/tools-tier1.mjs';
 import { ALL_RANKED_TOOLS } from '../data/tools-ecosystem.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { NEWS_WIRE } from '../data/news-wire.mjs';
 import { EVENTS } from '../data/events.mjs';
 import { INDUSTRY_FAQS } from '../data/comparisons.mjs';
 import { esc, renderLayout } from './layout.mjs';
@@ -237,13 +238,14 @@ export function renderHomePage() {
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="rubric-pill" style="margin-bottom:0.35rem;">Updated ${esc(SITE.newsUpdatedDate)} · ${esc(ARTICLES.length)} Full Reports &amp; Live Wire</span>
             <h2>Texas Mineral Law, RRC Regulation &amp; Courthouse News</h2>
-            <p>Sourced reporting on 2026 Texas Supreme Court deed decisions, Railroad Commission LoneSTAR &amp; SB 1150 rules, county clerk record fees, and AI verification architectures.</p>
+            <p>Primary-source reporting on 2026 Texas Supreme Court mineral and presumed-grant rulings, RRC November enforcement and SB 1150 hearings, East Texas Smackover lithium brine title, Class VI carbon storage primacy, and pre-NAPE 2027 diligence.</p>
           </div>
-          <a class="btn btn-outline" href="/news/">View All Sourced Articles →</a>
+          <a class="btn btn-primary" href="/news/">Open Full News Desk (${esc(ARTICLES.length)} Reports) →</a>
         </div>
         <div class="grid-3">
-          ${ARTICLES.slice(0, 3)
+          ${ARTICLES.slice(0, 6)
             .map(
               (a) => `<article class="article-card">
             <div>
@@ -257,6 +259,31 @@ export function renderHomePage() {
           </article>`
             )
             .join('')}
+        </div>
+
+        <div style="margin-top:1.75rem;padding-top:1.4rem;border-top:1px solid var(--rule);">
+          <div class="btn-row" style="align-items:baseline;justify-content:space-between;margin-bottom:0.9rem;">
+            <h3 style="margin:0;font-size:1.15rem;">Late-November 2026 Texas Regulatory &amp; Basin Dispatches</h3>
+            <a class="mono" style="font-size:0.8rem;font-weight:700;" href="/news/#texas-news-wire">View All ${esc(NEWS_WIRE.length)} Wire Dispatches →</a>
+          </div>
+          <div class="grid-2">
+            ${NEWS_WIRE.slice(0, 4)
+              .map(
+                (w) => `<div class="article-card" style="padding:1rem 1.15rem;">
+              <div>
+                <div class="mono" style="font-size:0.75rem;color:var(--rust);font-weight:700;">${esc(w.dateLabel)} · ${esc(w.category)}</div>
+                <h4 style="margin:0.3rem 0 0.35rem;font-size:1rem;line-height:1.35;">${
+                  w.articleSlug ? `<a href="/news/${esc(w.articleSlug)}/">${esc(w.headline)}</a>` : esc(w.headline)
+                }</h4>
+                <p style="font-size:0.86rem;margin:0;color:var(--ink-body);">${esc(w.summary)}</p>
+              </div>
+              <div class="mono" style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.65rem;padding-top:0.5rem;border-top:1px solid var(--rule-light);">
+                Primary Filing: <a href="${esc(w.sourceUrl)}" rel="noopener">${esc(w.sourceLabel)} ↗</a>
+              </div>
+            </div>`
+              )
+              .join('')}
+          </div>
         </div>
       </div>
     </section>

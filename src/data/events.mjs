@@ -2,20 +2,6 @@
 
 export const EVENTS = Object.freeze([
   {
-    id: 'rrc-sb1150-hearing-2026-11',
-    title: 'Railroad Commission of Texas — Public Hearing on SB 1150 Inactive-Well Rules (16 TAC §§ 3.15 & 3.58)',
-    startDate: '2026-11-20',
-    endDate: '2026-11-20',
-    dateLabel: 'November 20, 2026',
-    city: 'Austin, TX & Zoom Webinar',
-    region: 'Austin / Regulatory',
-    category: 'Regulatory Hearing',
-    organizer: 'Railroad Commission of Texas',
-    url: 'https://rrc.texas.gov/',
-    landmanRelevance:
-      'Directly governs W-3X plugging extensions, surface-equipment removal certifications, and P-5 operator compliance on inactive Texas wells — critical for HBP lease-termination and top-leasing title analysis.',
-  },
-  {
     id: 'rrc-open-meeting-dec-2026',
     title: 'Texas RRC December Commissioners Open Meeting (Public Comment Period Reinstated)',
     startDate: '2026-12-15',
@@ -25,9 +11,23 @@ export const EVENTS = Object.freeze([
     region: 'Austin / Regulatory',
     category: 'Regulatory Hearing',
     organizer: 'Railroad Commission of Texas',
-    url: 'https://rrc.texas.gov/',
+    url: 'https://www.rrc.texas.gov/',
     landmanRelevance:
       'First open Commissioners meeting restoring public comment following the August–November 2026 suspension; covers contested Oil & Gas dockets, Rule 37/38 exceptions, MIPA pooling, and enforcement orders.',
+  },
+  {
+    id: 'glo-university-lands-q1-2027-leasing',
+    title: 'Texas GLO School Land Board & University Lands — Q1 2027 State Mineral Lease Cycle',
+    startDate: '2027-01-19',
+    endDate: '2027-01-19',
+    dateLabel: 'January 2027 · Austin & Online Bid Portals',
+    city: 'Austin, TX & Online Sealed Bid',
+    region: 'Austin / Regulatory',
+    category: 'Regulatory Hearing',
+    organizer: 'Texas General Land Office & Board for Lease of University Lands',
+    url: 'https://www.glo.texas.gov/energy/mineral-leasing/leasing',
+    landmanRelevance:
+      'Governs competitive sealed-bid tracts on Public School Land and West Texas Permanent University Fund sections, statutory royalty thresholds, and Relinquishment Act filing compliance.',
   },
   {
     id: 'pbla-permian-winter-seminar-2027-01',
@@ -53,9 +53,9 @@ export const EVENTS = Object.freeze([
     region: 'Houston / Gulf Coast',
     category: 'Deal Expo & Conference',
     organizer: 'NAPE (AAPL · IPAA · SEG · AAPG)',
-    url: 'https://napeexpo.com/summit',
+    url: 'https://napeexpo.com/summit/nape-summit/events.html',
     landmanRelevance:
-      'Flagship Texas deal-making floor for upstream A&D packages, non-op working interests, mineral/royalty funds, and live side-by-side vendor evaluations of AI title and landman software.',
+      'Flagship Texas deal-making floor for upstream A&D packages, non-op working interests, mineral/royalty funds, lithium brine plays, and live side-by-side vendor evaluations of AI title and landman software.',
   },
   {
     id: 'ut-ernest-smith-oil-gas-institute-2027',
@@ -69,7 +69,7 @@ export const EVENTS = Object.freeze([
     organizer: 'UT Law CLE & State Bar of Texas Oil, Gas & Energy Resources Law Section',
     url: 'https://utcle.org/',
     landmanRelevance:
-      'Premier annual Texas Supreme Court mineral-title case-law review (covering post-Clifton v. Johnson double-fraction litigation, Fasken v. Puig postproduction deductions, pooling/allocation wells, and pore-space/lithium severances).',
+      'Premier annual Texas Supreme Court mineral-title case-law review (covering post-Clifton v. Johnson and Boren v. Fasken double-fraction litigation, Fasken v. Puig postproduction deductions, and Myers-Woodward pore-space severances).',
   },
   {
     id: 'hapl-fwapl-dapl-spring-institutes-2027',
@@ -83,7 +83,7 @@ export const EVENTS = Object.freeze([
     organizer: 'HAPL · FWAPL · DAPL',
     url: 'https://www.hapl.org/',
     landmanRelevance:
-      'CPL/RPL recertification ethics and title examination workshops covering Haynesville gas resurgence, Barnett re-completions, and AI verification ethics in brokerage deliverables.',
+      'CPL/RPL recertification ethics and title examination workshops covering Haynesville gas resurgence, East Texas Smackover lithium brine leasing, and AI verification ethics in brokerage deliverables.',
   },
   {
     id: 'tlta-annual-conference-2027',
@@ -112,5 +112,19 @@ export const EVENTS = Object.freeze([
     url: 'https://www.landman.org/',
     landmanRelevance:
       'National CPL/RPL/RL curriculum updates, AAPL Standards of Practice reviews on AI-assisted title runsheets, and Affinity Vendor technology showcases.',
+  },
+  {
+    id: 'rrc-sb1150-hearing-2026-11',
+    title: 'Railroad Commission of Texas — Public Hearing on SB 1150 Inactive-Well Rules (16 TAC §§ 3.15 & 3.58)',
+    startDate: '2026-11-20',
+    endDate: '2026-11-20',
+    dateLabel: 'November 20, 2026 (Completed · Record Under Review)',
+    city: 'Austin, TX & Zoom Webinar',
+    region: 'Austin / Regulatory',
+    category: 'Regulatory Hearing',
+    organizer: 'Railroad Commission of Texas',
+    url: 'https://www.rrc.texas.gov/news/rrc-to-host-public-hearing-on-proposed-sb-1150-rule-amendments/',
+    landmanRelevance:
+      'Directly governs W-3X plugging extensions, surface-equipment removal certifications, and P-5 operator compliance on inactive Texas wells — critical for HBP lease-termination and top-leasing title analysis.',
   },
 ]);

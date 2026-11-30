@@ -26,6 +26,7 @@ import {
   generateLlmsFullTxt,
   generateToolsJsonApi,
   generateUnitEconomicsJsonApi,
+  generateNewsJsonApi,
 } from './generators/geo-feeds.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -103,6 +104,7 @@ export function buildSite() {
   manifest.push(writeDistFile('llms-full.txt', generateLlmsFullTxt()));
   manifest.push(writeDistFile('api/tools.json', generateToolsJsonApi()));
   manifest.push(writeDistFile('api/unit-economics.json', generateUnitEconomicsJsonApi()));
+  manifest.push(writeDistFile('api/news.json', generateNewsJsonApi()));
 
   writeDistFile(
     'BUILD-MANIFEST.json',

@@ -1,109 +1,139 @@
 {
-  "builtAt": "2026-11-19T03:00:51.015Z",
-  "pageCount": 17,
-  "totalArtifacts": 31,
+  "builtAt": "2026-11-30T07:56:27.772Z",
+  "pageCount": 22,
+  "totalArtifacts": 37,
   "files": [
     {
       "route": "/",
       "relPath": "index.html",
-      "bytes": 85002,
-      "sha256": "2bae96b75e12c9c463db318430715d3eee3ede82f5efbe88c1201c067d119237"
+      "bytes": 93715,
+      "sha256": "2b88f995e6baffef3f8d73eed224e0a6e1531ec60b443f23bcf8dd55e4acec0d"
     },
     {
       "route": "/rankings/",
       "relPath": "rankings/index.html",
-      "bytes": 204293,
-      "sha256": "998c0e2267d769642040097598947135ff9f095b75fc3cb3038c08f51018a799"
+      "bytes": 204278,
+      "sha256": "2ccee409aa86fcf31bfd1d13e34eb7f894ef1664684615176307acf5f957f2f8"
     },
     {
       "route": "/titledesk-desktop/",
       "relPath": "titledesk-desktop/index.html",
-      "bytes": 27102,
-      "sha256": "8d1964362a20c518ba182f3a9c6fee74c74842e593699384700916f9c2639c31"
+      "bytes": 27087,
+      "sha256": "161e1121a1c97cc77f3e86ccf204300fa3085055819bf3d08d299723646acbd3"
     },
     {
       "route": "/unit-economics/",
       "relPath": "unit-economics/index.html",
-      "bytes": 27895,
-      "sha256": "08804a96a355bd54809a9242cd5de45fca60060b2f3d42b093694cef7b6ca4a3"
+      "bytes": 27880,
+      "sha256": "13873b24932998a71e2a5e8d6046b54c7c05ea507f1b9c0df8d471635998d46e"
     },
     {
       "route": "/compare/",
       "relPath": "compare/index.html",
-      "bytes": 161777,
-      "sha256": "d703fc9f7fa603ae3fbd40cb4fd911cb9dc3093cc3ae612c15e384199fcf4598"
+      "bytes": 161762,
+      "sha256": "3eddf06e5bda31fa3c7a5b0ba26d896f2624d9e8ee52e4199a5b26c6cfc54ca0"
     },
     {
       "route": "/news/",
       "relPath": "news/index.html",
-      "bytes": 21023,
-      "sha256": "b29b9cf4acbba7f2b93e633de5c3dab2cab1da71f3ac0f5ae3e8002ff4f0e803"
+      "bytes": 47276,
+      "sha256": "8f719e2004f2c15cbd3715f74d31525255b90727378898dedd421451a9078011"
     },
     {
       "route": "/events/",
       "relPath": "events/index.html",
-      "bytes": 27504,
-      "sha256": "f6a8ffb99b09f98a345ed6787c4acbe3672ec60ad8a44ae8ebb6d398dcb298d4"
+      "bytes": 29928,
+      "sha256": "a5e0b81de85f067fa8961c6cb5c9fcc65b1bf93d6b91c161b52aa3f8ff32e7cd"
     },
     {
       "route": "/methodology/",
       "relPath": "methodology/index.html",
-      "bytes": 19799,
-      "sha256": "d7d9662d9d994f71fe763add879bc5306362ef21f5e1e444cd6e2d8414165114"
+      "bytes": 19784,
+      "sha256": "a92ecbac494d49d6a2466e992d8b3d94bcccc2e16e1e3c7735ce3121dd9324c2"
     },
     {
       "route": "/ai-landman-software/",
       "relPath": "ai-landman-software/index.html",
-      "bytes": 23021,
-      "sha256": "3cd21147015f82d20e28bcaca6b4e1ba3f2389d3e10bfdad59cea80ad6899f04"
+      "bytes": 23006,
+      "sha256": "fa795d9f097c87ebbdc41a025971d9441cbb8aa7c319d80aeeeeb2c8b08c324b"
     },
     {
       "route": "/title-runsheet-software/",
       "relPath": "title-runsheet-software/index.html",
-      "bytes": 15936,
-      "sha256": "4ffee8f5e37a7e91385dad75089aca1446039c9af71b595fe2fb0cdf1b9f4c2c"
+      "bytes": 15921,
+      "sha256": "09dc8b475e08e01d2b0fa059d6dc49d536a9a883ea7b6d8e56ae50fe065091bb"
     },
     {
       "route": "/mineral-ownership-calculator-software/",
       "relPath": "mineral-ownership-calculator-software/index.html",
-      "bytes": 16987,
-      "sha256": "0939e62527c6d591930538ce0ce01994193c03981d2e8737004aba47ea5be50f"
+      "bytes": 16972,
+      "sha256": "68d8989327903dcea3e5dd104d0bf335ad29f58236d3d7aa1a6d1c718de61905"
     },
     {
       "route": "/deed-ocr-courthouse-records/",
       "relPath": "deed-ocr-courthouse-records/index.html",
-      "bytes": 17339,
-      "sha256": "90c934048aef7a0de8fa2377fe3a927407e951c2b866d58eb2bd344fb4edcc63"
+      "bytes": 17324,
+      "sha256": "61807e19d5027451cae3d7d16168681332c228bb8a783133df43a5205c21b62d"
+    },
+    {
+      "route": "/news/rrc-november-2026-docket-enforcement-permits-sb1150-winter-gas/",
+      "relPath": "news/rrc-november-2026-docket-enforcement-permits-sb1150-winter-gas/index.html",
+      "bytes": 20139,
+      "sha256": "05601acde096f64e8ae4c3f21b308e899c8cb6465dcceed3c78f62236bd21562"
+    },
+    {
+      "route": "/news/boren-mabee-ranch-v-fasken-2026-presumed-grant-antique-royalty-deeds/",
+      "relPath": "news/boren-mabee-ranch-v-fasken-2026-presumed-grant-antique-royalty-deeds/index.html",
+      "bytes": 19559,
+      "sha256": "6cb9b4f9694f0c4a067d1a2e3e26d49ea2c1f245e3afa162fe2e52e92dc24c4e"
+    },
+    {
+      "route": "/news/east-texas-smackover-lithium-brine-title-16-tac-3-82-landman-guide/",
+      "relPath": "news/east-texas-smackover-lithium-brine-title-16-tac-3-82-landman-guide/index.html",
+      "bytes": 19935,
+      "sha256": "cebca8e6484ea4ed8e020beba124b8fd8dd041dbbce6dab72949c5ded5c2abfb"
+    },
+    {
+      "route": "/news/texas-pore-space-class-vi-carbon-storage-produced-water-title-2026/",
+      "relPath": "news/texas-pore-space-class-vi-carbon-storage-produced-water-title-2026/index.html",
+      "bytes": 20200,
+      "sha256": "667ba4b510a710ffefe49bddfbce000582648df5012af3e4cdc95ca3ed8800b2"
+    },
+    {
+      "route": "/news/nape-summit-2027-permian-haynesville-glo-university-lands-title-diligence/",
+      "relPath": "news/nape-summit-2027-permian-haynesville-glo-university-lands-title-diligence/index.html",
+      "bytes": 19386,
+      "sha256": "6976f21bdf5d147baac9181b8b62903834988dda0cbc9aa2544ad24907a60755"
     },
     {
       "route": "/news/clifton-v-johnson-fasken-puig-2026-texas-mineral-deeds-ai/",
       "relPath": "news/clifton-v-johnson-fasken-puig-2026-texas-mineral-deeds-ai/index.html",
-      "bytes": 19672,
-      "sha256": "7b364ee9ae1bfc607a12c72bd318dd95a6d631df52236aa9db8745d73edf9853"
+      "bytes": 19657,
+      "sha256": "9f0c100dfcf6e2b375db96f0f0c59979a0be5d7521d71fa75e6ecab4ffd2fa1f"
     },
     {
       "route": "/news/texas-rrc-100-million-records-lonestar-sb1150-inactive-wells/",
       "relPath": "news/texas-rrc-100-million-records-lonestar-sb1150-inactive-wells/index.html",
-      "bytes": 18839,
-      "sha256": "a5fc98a6e34c61970575e6696aabd5ac11a2a59413e2f9de3c8430cb781ddd94"
+      "bytes": 18824,
+      "sha256": "e07a0dfdb77dc3479db7de84f10ef09da4914e066aab9e63d4dd124f407a0011"
     },
     {
       "route": "/news/2026-texas-courthouse-record-cost-fact-sheet-sb16-rural-gaps/",
       "relPath": "news/2026-texas-courthouse-record-cost-fact-sheet-sb16-rural-gaps/index.html",
-      "bytes": 18510,
-      "sha256": "6873feb782e139312645e1a77130406bf5be1338b7d18c77a6b3054d1a55ac63"
+      "bytes": 18495,
+      "sha256": "49745163381f902c9b45247f3bd32ea9fd44549343b40cd956032ae98362921c"
     },
     {
       "route": "/news/fall-2026-ai-landman-software-wave-multi-model-verification/",
       "relPath": "news/fall-2026-ai-landman-software-wave-multi-model-verification/index.html",
-      "bytes": 17839,
-      "sha256": "cd5548022f42ee6ed00548febef5aab5a389e9e0f333267322945ddc076fc993"
+      "bytes": 17824,
+      "sha256": "c0510d490dac985b684f4f808bb00f0cd1c5587fb6fdfa90d4df4b8145c8fcde"
     },
     {
       "route": "/news/browser-runs-vs-local-desktop-workstation-landman-guide/",
       "relPath": "news/browser-runs-vs-local-desktop-workstation-landman-guide/index.html",
-      "bytes": 16914,
-      "sha256": "6ff3bea4776b3702b90f8e758fe1f718e52660f04f0bb1d47febc3646426f4c1"
+      "bytes": 16899,
+      "sha256": "f1524c8100343e912faa21e005523e7937dc50dbacaff148f76cb10dd672b3fa"
     },
     {
       "relPath": "assets/styles.css",
@@ -147,23 +177,23 @@
     },
     {
       "relPath": "sitemap.xml",
-      "bytes": 3417,
-      "sha256": "7a8db8dc85dcbc1afec43a9abe2b93d065230f1bd7881c9250097887c8d21af8"
+      "bytes": 4607,
+      "sha256": "968ac9557ef74f87fc3fb4b1d8f2e6336fb16298311f9780dc333cd977108031"
     },
     {
       "relPath": "feed.xml",
-      "bytes": 4129,
-      "sha256": "c33760b59667cbe348bfbd7d5b641efecdc3cef0e6a8ca35d39cad34575b7342"
+      "bytes": 8000,
+      "sha256": "e1eadd7e0e9225a55c03bdd3398af62a70e30739dd14c77658631a7177b3b1c0"
     },
     {
       "relPath": "llms.txt",
-      "bytes": 4126,
-      "sha256": "9a2370ee36719344e853254f56fb6d7893ea0d409639cb6ea6e98817b695aa6f"
+      "bytes": 7376,
+      "sha256": "f08ec29e57439700056f42a60bb82f895e3327d0f1a45c5eeafaa772dbd70331"
     },
     {
       "relPath": "llms-full.txt",
-      "bytes": 115423,
-      "sha256": "17a3d66006c8f1b0ba621ec9ae760f248f2dda96f8cd5615bbe4305486cd62cb"
+      "bytes": 127048,
+      "sha256": "f905dc3f5b9f2e6905a52524b890e4320088f7035ec59b04bf63c944ff64869c"
     },
     {
       "relPath": "api/tools.json",
@@ -174,6 +204,11 @@
       "relPath": "api/unit-economics.json",
       "bytes": 7430,
       "sha256": "b7c28bc80ca01e5817392d5fa1395cfedfe9c47ccd8fff4f138ccacd964a66a5"
+    },
+    {
+      "relPath": "api/news.json",
+      "bytes": 66910,
+      "sha256": "624dbb27e807dde4c6080de2f85121f0ccb629d2352bba18774a20d665a3fd49"
     }
   ]
 }

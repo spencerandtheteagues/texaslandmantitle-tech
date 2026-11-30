@@ -1,22 +1,79 @@
 import { SITE, RUBRIC_WEIGHTS, LCI_BANDS } from '../data/site-meta.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { NEWS_WIRE } from '../data/news-wire.mjs';
 import { EVENTS } from '../data/events.mjs';
 import { esc, renderLayout } from './layout.mjs';
 
 export function renderNewsIndexPage() {
+  const newsCollectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Texas Oil & Gas Landman News, Supreme Court Rulings & Regulatory Analysis',
+    url: `${SITE.origin}/news/`,
+    dateModified: SITE.newsUpdatedDate,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: ARTICLES.length,
+      itemListElement: ARTICLES.map((a, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: a.title,
+        url: `${SITE.origin}/news/${a.slug}/`,
+      })),
+    },
+  };
+
   const bodyHtml = `
     <section class="hero-section">
       <div class="container">
-        <span class="rubric-pill">Texas Mineral Title, RRC &amp; Courthouse News Desk</span>
+        <span class="rubric-pill">Texas Mineral Title, RRC &amp; Courthouse News Desk · Edition ${esc(SITE.newsUpdatedDate)}</span>
         <h1>Texas Oil &amp; Gas Landman News, Supreme Court Rulings &amp; Regulatory Analysis</h1>
         <p class="lead-deck">
-          Primary-source reporting on Texas Supreme Court mineral and royalty decisions, Railroad Commission LoneSTAR and SB 1150 rules, county clerk record fee economics, and AI verification architectures.
+          Primary-source reporting on 2026 Texas Supreme Court mineral, royalty, and pore-space decisions, Railroad Commission November enforcement dockets and SB 1150 inactive-well hearings, East Texas Smackover lithium brine rules, Class VI carbon storage primacy, and AI verification architectures.
         </p>
       </div>
     </section>
 
-    <section class="section-block" style="border-bottom:none;">
+    <section class="section-block" id="texas-news-wire">
       <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="rubric-pill" style="margin-bottom:0.35rem;">Live Primary-Source Dispatches</span>
+            <h2>November 2026 Texas Regulatory, Judicial &amp; Basin Wire</h2>
+            <p>Concise dockets, permit counts, storage reports, and appellate filings with direct links to official Texas agency and court records.</p>
+          </div>
+          <a class="btn btn-outline" href="/api/news.json">JSON News Feed →</a>
+        </div>
+        <div class="grid-2">
+          ${NEWS_WIRE.map(
+            (w) => `<article class="article-card" id="${esc(w.id)}">
+            <div>
+              <div class="mono" style="font-size:0.76rem;color:var(--rust);font-weight:700;">${esc(w.dateLabel)} · ${esc(w.category)}</div>
+              <h3 style="font-size:1.08rem;margin:0.35rem 0 0.4rem;">${
+                w.articleSlug ? `<a href="/news/${esc(w.articleSlug)}/">${esc(w.headline)}</a>` : esc(w.headline)
+              }</h3>
+              <p style="font-size:0.9rem;margin:0;color:var(--ink-body);">${esc(w.summary)}</p>
+            </div>
+            <div class="mono" style="font-size:0.76rem;color:var(--ink-muted);margin-top:0.75rem;padding-top:0.55rem;border-top:1px solid var(--rule-light);display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:space-between;">
+              <a href="${esc(w.sourceUrl)}" rel="noopener">Source: ${esc(w.sourceLabel)} ↗</a>
+              ${w.articleSlug ? `<a href="/news/${esc(w.articleSlug)}/">Full Analysis →</a>` : ''}
+            </div>
+          </article>`
+          ).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="featured-reports" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="rubric-pill" style="margin-bottom:0.35rem;">In-Depth Analysis · ${esc(ARTICLES.length)} Published Editions</span>
+            <h2>Full-Length Sourced Reports &amp; Case-Law Briefings</h2>
+            <p>Complete legal, regulatory, and unit-economics analyses written for working Texas CPLs, RPLs, division-order analysts, and A&amp;D land teams.</p>
+          </div>
+          <a class="btn btn-outline" href="/feed.xml">Subscribe via RSS →</a>
+        </div>
         ${ARTICLES.map(
           (a) => `<article class="tool-dossier">
           <span class="rubric-pill">${esc(a.rubric)}</span>
@@ -42,11 +99,12 @@ export function renderNewsIndexPage() {
   return renderLayout({
     title: 'Texas Oil & Gas Landman News, Mineral Law & RRC Regulatory Updates',
     description:
-      'In-depth sourced coverage of Clifton v. Johnson (Tex. 2026), Fasken v. Puig, RRC 100.2M digitized records and SB 1150 inactive-well hearings, Texas courthouse fees, and AI title software.',
+      'Primary-source Texas landman news and legal analysis: RRC November 2026 $1.45M enforcement & SB 1150 hearings, Boren & Mabee Ranch v. Fasken, Clifton v. Johnson, East Texas Smackover lithium (16 TAC § 3.82), Myers-Woodward pore space, Class VI CCS primacy, and NAPE 2027.',
     canonicalPath: '/news/',
     currentNav: '/news/',
     breadcrumbs: [{ href: '/news/', label: 'Texas News & Case Law' }],
     showInlineDisclosure: true,
+    jsonLd: [newsCollectionSchema],
     bodyHtml,
   });
 }

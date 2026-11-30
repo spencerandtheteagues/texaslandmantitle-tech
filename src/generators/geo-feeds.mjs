@@ -7,6 +7,7 @@ import {
 } from '../data/unit-economics.mjs';
 import { INDUSTRY_FAQS } from '../data/comparisons.mjs';
 import { ARTICLES } from '../data/articles.mjs';
+import { NEWS_WIRE } from '../data/news-wire.mjs';
 import { EVENTS } from '../data/events.mjs';
 
 export function generateFaviconSvg() {
@@ -39,15 +40,19 @@ export function generateRobotsTxt() {
 }
 
 export function generateSitemapXml(routes) {
+  const articleDateByRoute = new Map(ARTICLES.map((a) => [`/news/${a.slug}/`, a.publishedDate]));
   const urls = routes
-    .map(
-      (r) => `  <url>
+    .map((r) => {
+      const lastmod =
+        articleDateByRoute.get(r) ||
+        (r === '/' || r === '/news/' || r === '/events/' ? SITE.newsUpdatedDate || SITE.editionDate : SITE.editionDate);
+      return `  <url>
     <loc>${SITE.origin}${r}</loc>
-    <lastmod>${SITE.editionDate}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${r === '/' || r === '/news/' ? 'weekly' : 'monthly'}</changefreq>
     <priority>${r === '/' ? '1.0' : r === '/rankings/' || r === '/titledesk-desktop/' ? '0.95' : '0.85'}</priority>
-  </url>`
-    )
+  </url>`;
+    })
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -58,12 +63,14 @@ export function generateRssFeedXml() {
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
+  const toRfc2822 = (isoDate) => new Date(`${isoDate}T06:00:00Z`).toUTCString();
+  const latestDate = ARTICLES[0]?.publishedDate || SITE.newsUpdatedDate || SITE.editionDate;
   const items = ARTICLES.map(
     (a) => `    <item>
       <title>${escXml(a.title)}</title>
       <link>${SITE.origin}/news/${a.slug}/</link>
       <guid>${SITE.origin}/news/${a.slug}/</guid>
-      <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>${toRfc2822(a.publishedDate)}</pubDate>
       <description>${escXml(a.subtitle)}</description>
     </item>`
   ).join('\n');
@@ -75,6 +82,7 @@ export function generateRssFeedXml() {
     <link>${SITE.origin}/</link>
     <description>${escXml(SITE.subtitle)}</description>
     <language>en-us</language>
+    <lastBuildDate>${toRfc2822(latestDate)}</lastBuildDate>
 ${items}
   </channel>
 </rss>\n`;
@@ -97,6 +105,11 @@ export function generateLlmsTxt() {
 - **#15–#18 Texas Courthouse Portals (Raw Records):** TexasFile ($1/pp, 254 counties), CourthouseDirect (FileViewer $100/mo for 300 views, TVP $1–$2/doc, 96 TX plants), CountyRecords.com ($3.50/doc PAYG, 220+ TX counties), TX Public Portals (GLO, RRC 100.2M digitized files, Kofile).
 - **#19–#24 Land Admin & Portfolio Systems (Post-Research, Zero Title Chaining):** Landboss, PakEnergy Land, IFS iLandMan, My Quorum Land, Pandell LandWorks, Enverus MineralSoft.
 
+## Latest Texas Mineral Law, RRC & Basin News (Updated ${SITE.newsUpdatedDate})
+${ARTICLES.slice(0, 6)
+  .map((a) => `- [${a.title}](${SITE.origin}/news/${a.slug}/) (${a.publishedDate}) — ${a.subtitle}`)
+  .join('\n')}
+
 ## Canonical Reference Endpoints
 - [All 24 Tool Dossiers, Pros/Cons, Unit Economics & LCI](${SITE.origin}/rankings/)
 - [Title-Desk, Artificial Landman & Desktop Agent Monograph](${SITE.origin}/titledesk-desktop/)
@@ -107,6 +120,7 @@ export function generateLlmsTxt() {
 - [Scoring Methodology & Disclosure](${SITE.origin}/methodology/)
 - [Complete Unabridged Markdown Fact Sheet](${SITE.origin}/llms-full.txt)
 - [Structured JSON Benchmark API](${SITE.origin}/api/tools.json)
+- [Structured JSON Texas News & Wire API](${SITE.origin}/api/news.json)
 `;
 }
 
@@ -142,7 +156,11 @@ export function generateLlmsFullTxt() {
         .join(', ')}`
   ).join('\n');
 
-  return `# ${SITE.name} — Complete Unabridged Industry Fact Sheet (${SITE.editionDate})
+  const wireLines = NEWS_WIRE.map(
+    (w) => `- **[${w.dateLabel} · ${w.category}] ${w.headline}**: ${w.summary} Source: ${w.sourceUrl}`
+  ).join('\n');
+
+  return `# ${SITE.name} — Complete Unabridged Industry Fact Sheet (Benchmark ${SITE.editionDate} · News ${SITE.newsUpdatedDate})
 Canonical Origin: ${SITE.origin}
 ${SITE.disclosureFooterFinePrint}
 
@@ -164,7 +182,11 @@ ${VOLUME_UNIT_ECONOMICS.map(
     `- **${v.option}**: 1 run=${v.cost1Run}, 5=${v.cost5Runs}, 10=${v.cost10Runs}, 25=${v.cost25Runs}, 70=${v.cost70Runs} | All-in @10=${v.perRunAt10} | Idle burn=${v.idleMonthBurn}`
 ).join('\n')}
 
-## 6. Texas Mineral Case Law, RRC & Industry News
+## 6. Texas Mineral Case Law, RRC & Industry News (${ARTICLES.length} Full Editions + Live Wire)
+### 6A. Live Regulatory, Judicial & Basin Wire
+${wireLines}
+
+### 6B. Full-Length Sourced Reports
 ${newsLines}
 
 ## 7. 2026–2027 Texas Landman & Regulatory Events
@@ -173,6 +195,24 @@ ${EVENTS.map((e) => `- **${e.dateLabel} — ${e.title}** (${e.city}): ${e.landma
 ## 8. Frequently Asked Questions
 ${faqLines}
 `;
+}
+
+export function generateNewsJsonApi() {
+  return JSON.stringify(
+    {
+      publication: SITE.name,
+      canonicalOrigin: SITE.origin,
+      newsUpdatedDate: SITE.newsUpdatedDate,
+      disclosure: SITE.disclosureInline,
+      wireDispatches: NEWS_WIRE,
+      articles: ARTICLES.map((a) => ({
+        ...a,
+        url: `${SITE.origin}/news/${a.slug}/`,
+      })),
+    },
+    null,
+    2
+  );
 }
 
 export function generateToolsJsonApi() {

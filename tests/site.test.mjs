@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 import { buildSite } from '../src/build.mjs';
 import { createStaticServer } from '../src/server.mjs';
 import { ALL_RANKED_TOOLS } from '../src/data/tools-ecosystem.mjs';
+import { ARTICLES } from '../src/data/articles.mjs';
+import { NEWS_WIRE } from '../src/data/news-wire.mjs';
+import { SEO_LANDING_PAGES } from '../src/templates/seo-guides.mjs';
 import { verifyRankingsLock } from '../tools/lock-rankings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -23,8 +26,9 @@ function getAllHtmlFiles(dir, acc = []) {
   return acc;
 }
 
-test('1. Build produces all 17 HTML pages and all GEO/SEO machine endpoints', () => {
-  assert.equal(buildInfo.pageCount, 17);
+test('1. Build produces all expected HTML pages and all GEO/SEO machine endpoints', () => {
+  const expectedHtmlCount = 8 + SEO_LANDING_PAGES.length + ARTICLES.length;
+  assert.equal(buildInfo.pageCount, expectedHtmlCount);
   const expectedFiles = [
     'index.html',
     'rankings/index.html',
@@ -38,6 +42,7 @@ test('1. Build produces all 17 HTML pages and all GEO/SEO machine endpoints', ()
     'title-runsheet-software/index.html',
     'mineral-ownership-calculator-software/index.html',
     'deed-ocr-courthouse-records/index.html',
+    ...ARTICLES.map((a) => `news/${a.slug}/index.html`),
     'CNAME',
     '.nojekyll',
     '9b4e7c2d8f1a4630b5c81e9a72d4f603.txt',
@@ -47,6 +52,7 @@ test('1. Build produces all 17 HTML pages and all GEO/SEO machine endpoints', ()
     'llms-full.txt',
     'api/tools.json',
     'api/unit-economics.json',
+    'api/news.json',
     'sitemap.xml',
     'robots.txt',
     'feed.xml',
@@ -195,4 +201,35 @@ test('10. Brand hyphenation (Title-Desk / Title-Desk Agent) and accuracy hygiene
     assert.equal(/artificiallandman\.io\/desktop/i.test(html), false, `${file} links to removed AL desktop URL`);
     assert.equal(/only when all three|blocks workbook output until all three|three-way consensus/i.test(html), false, `${file} contains banned consensus claim`);
   }
+});
+
+test('11. All published feature articles and news wire dispatches carry HTTPS primary sources and valid feeds', () => {
+  assert.ok(ARTICLES.length >= 10, `Expected at least 10 published articles, got ${ARTICLES.length}`);
+  assert.ok(NEWS_WIRE.length >= 8, `Expected at least 8 wire dispatches, got ${NEWS_WIRE.length}`);
+
+  const slugs = new Set();
+  for (const a of ARTICLES) {
+    assert.equal(slugs.has(a.slug), false, `Duplicate article slug: ${a.slug}`);
+    slugs.add(a.slug);
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(a.publishedDate), `Invalid publishedDate on ${a.slug}`);
+    assert.ok(Array.isArray(a.keyTakeaways) && a.keyTakeaways.length >= 2, `Missing keyTakeaways on ${a.slug}`);
+    assert.ok(Array.isArray(a.sections) && a.sections.length >= 2, `Missing sections on ${a.slug}`);
+    assert.ok(Array.isArray(a.sources) && a.sources.length >= 2, `Expected >=2 primary sources on ${a.slug}`);
+    for (const s of a.sources) {
+      assert.equal(s.url.startsWith('https://'), true, `Non-HTTPS source on ${a.slug}: ${s.url}`);
+      assert.equal(s.url.includes('vertexaisearch'), false, `Redirect URL leaked into ${a.slug}: ${s.url}`);
+    }
+  }
+
+  for (const w of NEWS_WIRE) {
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(w.date), `Invalid date on wire ${w.id}`);
+    assert.equal(w.sourceUrl.startsWith('https://'), true, `Non-HTTPS source on wire ${w.id}`);
+    if (w.articleSlug) {
+      assert.equal(slugs.has(w.articleSlug), true, `Wire ${w.id} points to unknown articleSlug ${w.articleSlug}`);
+    }
+  }
+
+  const newsApi = JSON.parse(fs.readFileSync(path.join(DIST, 'api/news.json'), 'utf8'));
+  assert.equal(newsApi.articles.length, ARTICLES.length);
+  assert.equal(newsApi.wireDispatches.length, NEWS_WIRE.length);
 });
